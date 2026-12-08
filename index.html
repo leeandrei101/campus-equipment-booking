@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Equipment Reservation</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1>Campus Multimedia Gear Reservation</h1>
+    <p>Reserve audiovisual equipment for academic projects, lectures, and university events.</p>
+  </header>
+
+  <main>
+    <section class="form-container">
+      <h2>Equipment Request Form</h2>
+      <form id="reservationForm" novalidate>
+        
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Jane Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="studentId">Student/Faculty ID</label>
+          <input type="text" id="studentId" name="studentId" placeholder="e.g. 2024-01928" required>
+        </div>
+
+        <div class="form-group">
+          <label for="equipmentType">Select Equipment</label>
+          <select id="equipmentType" name="equipmentType" required>
+            <option value="">-- Choose Equipment --</option>
+            <option value="DSLR Camera Kit">DSLR Camera Kit (Canon EOS)</option>
+            <option value="Wireless Lapel Microphone">Wireless Lapel Microphone</option>
+            <option value="Heavy-Duty Tripod">Heavy-Duty Tripod</option>
+            <option value="LED Studio Lighting Kit">LED Studio Lighting Kit</option>
+            <option value="Portable HD Projector">Portable HD Projector</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="startDate">Reservation Start Date</label>
+          <input type="date" id="startDate" name="startDate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="borrowDays">Borrow Duration (Days, Max 5)</label>
+          <input type="number" id="borrowDays" name="borrowDays" min="1" max="10" placeholder="1" required>
+        </div>
+
+        <button type="submit" id="submitBtn">Request Equipment</button>
+      </form>
+    </section>
+
+    <section class="feedback-container">
+      <h2>Reservation Status</h2>
+      
+      <!-- Error Feedback Box -->
+      <div id="errorBox" class="alert alert-error" hidden></div>
+
+      <!-- Success Confirmation Box -->
+      <div id="confirmationBox" class="alert alert-success" hidden>
+        <h3>Request Confirmed!</h3>
+        <p>Thank you, <strong id="summaryName"></strong>.</p>
+        <div class="summary-details">
+          <p><strong>Item Requested:</strong> <span id="summaryItem"></span></p>
+          <p><strong>Start Date:</strong> <span id="summaryDate"></span></p>
+          <p><strong>Duration:</strong> <span id="summaryDuration"></span> day(s)</p>
+          <p><strong>Reference Code:</strong> <span id="summaryRef"></span></p>
+        </div>
+        <p class="pickup-note">Please bring your campus ID when picking up equipment at Room 302.</p>
+      </div>
+
+      <!-- Initial Placeholder State -->
+      <div id="placeholderBox" class="placeholder-text">
+        <p>Complete and submit the form to view your booking confirmation here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Campus Media Services Center | Web Programming Lab Activity 3</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
